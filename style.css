@@ -557,4 +557,18 @@ form.chat-form{display:flex;gap:8px;align-items:flex-end;padding:12px 14px 8px;m
 @media(max-width:640px){.licence-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.licence-card-heading{padding:16px 12px}.licence-label{font-size:9px;letter-spacing:.8px}.licence-card-heading h3{font-size:17px}.licence-preview{height:145px;padding:12px}.licence-paper-portrait{width:84px}.licence-card-footer{padding:8px 12px}.licence-view{font-size:14px}.licence-dialog-header h2{font-size:15px}.licence-dialog-header>div{flex-shrink:0}}
 @media(max-width:359px){.licence-grid{grid-template-columns:1fr;max-width:260px}.licence-preview{height:180px}.licence-paper-portrait{width:102px}}
 
+/* Video poster reserves its space; the player is created only after a click. */
+.about-video{min-width:0;align-self:center}
+.video-player{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--radius,12px);background:#0b438c}
+.video-poster{display:block;position:relative;width:100%;height:100%;border:0;padding:0;background:linear-gradient(135deg,#0b438c,#0877bc);color:#fff;cursor:pointer}
+.video-poster>img{width:100%;height:100%;object-fit:cover;display:block}
+.video-poster::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,20,42,.65))}
+.video-play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:#0b438c;display:grid;place-items:center;box-shadow:0 4px 24px #0003;transition:background .2s}
+.video-play svg{width:30px;height:30px;margin-left:3px}
+.video-poster:hover .video-play{background:#0877bc}
+.video-poster:focus-visible{outline:3px solid #39a935;outline-offset:-4px}
+.video-play-label{position:absolute;z-index:1;left:24px;bottom:20px;font:600 18px 'DM Sans',Arial,sans-serif}
+.video-player iframe{display:block;width:100%;height:100%;border:0}
+.video-external{display:inline-flex;gap:12px;align-items:center;font-size:15px;margin-top:14px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
 .preview-form-note{font-size:14px;line-height:1.6;color:var(--muted);padding:12px 0}.submit:disabled{opacity:.65;cursor:not-allowed}

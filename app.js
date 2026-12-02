@@ -55,9 +55,25 @@ updateSearch();
 document.querySelectorAll('[data-licence-viewer]').forEach(licenceDialog=>{
  const zoom=licenceDialog.querySelector('.licence-zoom');
  const canvas=licenceDialog.querySelector('.licence-canvas');
- document.querySelectorAll(`[data-open-licence="${licenceDialog.dataset.licenceViewer}"]`).forEach(button=>button.addEventListener('click',()=>licenceDialog.showModal()));
+ document.querySelectorAll(`[data-open-licence="${licenceDialog.dataset.licenceViewer}"]`).forEach(button=>button.addEventListener('click',()=>{licenceDialog.querySelectorAll('[data-full-src]').forEach(image=>{image.setAttribute('href',image.dataset.fullSrc);image.removeAttribute('data-full-src');});licenceDialog.showModal();}));
  licenceDialog.querySelector('.licence-close').addEventListener('click',()=>licenceDialog.close());
  zoom.addEventListener('click',()=>{const enlarged=canvas.classList.toggle('is-enlarged');zoom.setAttribute('aria-pressed',String(enlarged));zoom.textContent=enlarged?'Fit to window':'Zoom in';});
  licenceDialog.addEventListener('close',()=>{canvas.classList.remove('is-enlarged');zoom.setAttribute('aria-pressed','false');zoom.textContent='Zoom in';});
  licenceDialog.addEventListener('click',event=>{if(event.target===licenceDialog){const bounds=licenceDialog.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)licenceDialog.close();}});
+});
+
+// Keep YouTube's player and scripts off the initial page load.
+document.querySelectorAll('[data-youtube-id]').forEach(player=>{
+ const button=player.querySelector('.video-poster');
+ button.addEventListener('click',()=>{
+  const iframe=document.createElement('iframe');
+  iframe.id='company-video-frame';
+  iframe.title='Company video on YouTube';
+  iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(player.dataset.youtubeId)+'?autoplay=1&playsinline=1&rel=0';
+  iframe.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+  iframe.allowFullscreen=true;
+  iframe.referrerPolicy='strict-origin-when-cross-origin';
+  player.replaceChildren(iframe);
+  iframe.focus();
+ });
 });
