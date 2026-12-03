@@ -1,7 +1,7 @@
 (()=>{
 // Local, curated product assistant. No external model calls or fabricated sales facts.
 const catalogue = CATALOGUE;
-const company = {"brand":"SKYEVER Packaging","name":"Qingdao Tianchengyong Plastic & Rubber Co., Ltd.","addressLines":["Intersection of National Highway 204 and Qingdao Road, Jiaozhou District, Qingdao, Shandong, China 266300"]};
+const company = {"brand":"SKYEVER Packaging","name":"Qingdao Tianchengyong Plastic & Rubber Co., Ltd.","addressLines":["Intersection of National Highway 204 and Qingdao Road, Jiaozhou District, Qingdao, Shandong, China 266300"],"email":"inquire@skyeverpkg.com","phoneDisplay":"+1 (952) 992-0408"};
 const topics = [
  ['shopping',/shopping|carrier|supermarket|retail|t-shirt|t shirt|handle bag|购物|手提|超市|背心|马甲|零售/i],
  ['zipper',/zip(?:per)?\s*bags?|zipper|reseal|slider|garment|apparel|clothing|拉链|自封|服装|衣服|磨砂/i],
@@ -13,6 +13,7 @@ const topics = [
  ['biodegradable',/biodegrad|compost|降解|堆肥/i]
 ];
 const facts = [
+ {id:'contact',pattern:/email|e-mail|phone|telephone|contact you|邮箱|电话|联系方式/i,answer:[`Email us at ${company.email}, or call our US phone number: ${company.phoneDisplay}.`]},
  {id:'address',pattern:/address|located|location|where.*(?:you|factory|company)|地址|在哪里|位置/i,answer:[`Our address is: ${company.addressLines.join(', ')}.`]},
  {id:'licence',pattern:/business licen[cs]e|registration|credit code|registered name|营业执照|登记|信用代码/i,answer:[`You can view the Tianchengyong and Xinsu Packaging business licences on our company information page.`]},
  {id:'samples',pattern:/sampl|试样|样品|寄样|打样/i,answer:['We offer free samples so you can check the material and quality before discussing an order. Tell us the bag type, size and destination in your sample request.']},
